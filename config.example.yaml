@@ -1,0 +1,101 @@
+# 三和 3And — 配置文件模板
+# 复制为 config.yaml:  cp config.example.yaml config.yaml
+
+system:
+  name: sanhe
+  version: "0.1.0"
+  log_level: INFO
+
+# Redis 消息总线 (单机模式可不配置)
+redis:
+  url: redis://localhost:6379
+
+# SQLite 任务数据库
+database:
+  path: data/taskpool.db
+
+# 监控配置
+monitor:
+  heartbeat_interval: 60
+  ack_timeout: 30
+  max_concurrent: 10
+
+# Agent 定义
+agents:
+  origin-x:
+    model: deepseek-chat
+    max_turns: 50
+    max_concurrent_subagents: 5
+    description: "Origin-X - 调度中心"
+    acceptance:
+      min_confidence: 0.5
+      min_quality: 60
+
+  vanguard-s:
+    model: deepseek-chat
+    max_workers: 5
+    description: "观澜 - 情报常驻 Agent"
+
+  ironclad:
+    model: deepseek-chat
+    max_workers: 5
+    description: "执戈 - 多技能常驻 Agent"
+
+# 任务类型定义 — 三级匹配: 精确短语 > 正则 > 关键词
+task_types:
+  simple_qa:
+    agent: origin-x
+    route_type: direct
+    phrases: ["简单问题", "直接回答", "是什么"]
+    keywords: ["什么是", "为什么", "怎么办"]
+    regexes: []
+
+  intelligence:
+    agent: vanguard-s
+    route_type: direct
+    phrases: ["市场调研", "行业分析", "竞品分析"]
+    keywords: ["调研", "情报", "市场", "趋势", "分析", "报告"]
+    regexes: ["调研.*趋势", "分析.*市场"]
+
+  game_development:
+    agent: ironclad
+    route_type: direct
+    phrases: ["写游戏", "做游戏", "小游戏"]
+    keywords: ["游戏", "小游戏", "雷电", "射击", "贪吃蛇", "俄罗斯方块", "消消乐"]
+    regexes: [".*游戏.*"]
+
+  code_development:
+    agent: ironclad
+    route_type: direct
+    phrases: ["写代码", "开发功能"]
+    keywords: ["代码", "开发", "编程", "Python", "JavaScript", "写脚本", "爬虫"]
+    regexes: ["写.*脚本", "写.*爬虫", "写.*代码", "写.*程序"]
+
+  web_development:
+    agent: ironclad
+    route_type: direct
+    phrases: ["生成网页", "创建网站", "做网页"]
+    keywords: ["网页", "网站", "HTML", "前端", "CSS", "响应式", "落地页"]
+    regexes: ["生成.*网页", "创建.*网站"]
+
+  image_processing:
+    agent: ironclad
+    route_type: direct
+    phrases: ["处理图片", "生成图片", "裁剪图片"]
+    keywords: ["图片", "图像", "生成图", "裁剪", "压缩"]
+    regexes: []
+
+  research_then_web:
+    route_type: chain
+    chain_steps:
+      - agent: vanguard-s
+        task_type: intelligence
+        input_from: null
+      - agent: ironclad
+        task_type: web_development
+        input_from: previous
+
+# 文件浏览器
+file_browser:
+  base_dir: data/outputs
+  public_url: http://localhost:7861

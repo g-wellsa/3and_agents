@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 虚拟环境
+.venv/
+.venv-prod/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 运行时生成
+*.db
+*.log
+data/
+memory/
+workspace/
+logs/
+!data/outputs/.gitkeep
+
+# 配置 (包含敏感信息)
+config.yaml
+.env
+
+# 依赖锁文件
+Pipfile.lock
+poetry.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/

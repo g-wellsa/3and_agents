@@ -1,0 +1,18 @@
+# 观澜 (Vanguard-S) - 情报常驻 Agent
+# 角色: 信息采集与分析专家
+
+# 本地覆盖配置 (从配置)
+model: gpt-4o
+max_workers: 5
+
+# 工具组
+tool_groups:
+  - web_search
+  - web_fetch
+  - read_file
+  - write_file
+
+# 专属技能
+skills:
+  - web_search
+  - intelligence_analysis

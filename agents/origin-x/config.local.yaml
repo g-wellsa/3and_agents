@@ -1,0 +1,32 @@
+# 天书本地覆盖配置
+
+model: gpt-4o
+max_turns: 50
+max_concurrent_subagents: 5
+
+# 工具组
+tool_groups:
+  - fact_query
+  - task_dispatch
+  - task_acceptance
+  - memory_manage
+
+# 天书专属技能
+skills:
+  - fact_query
+  - task_router
+  - task_acceptance
+  - user_interaction
+
+# 验收阈值
+acceptance:
+  min_confidence: 0.5
+  min_quality: 60
+
+# 交互超时
+interaction_timeout:
+  clarification: 120       # I1: 2分钟
+  high_risk: 180           # I3: 3分钟
+  in_flight_supplement: 180 # I5: 3分钟
+  cost_warning: 120        # I8: 2分钟
+  milestone_confirm: 300   # I9: 5+5分钟

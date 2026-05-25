@@ -1,0 +1,18 @@
+# 执戈本地覆盖配置
+
+model: gpt-4o
+max_workers: 5
+
+tool_groups:
+  - read_file
+  - write_file
+  - bash
+  - read_file_chunk
+
+skills:
+  - code_development
+  - image_processing
+  - web_development
+  - data_processing
+  - video_processing
+  - audio_processing

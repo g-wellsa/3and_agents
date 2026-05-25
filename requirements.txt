@@ -1,0 +1,19 @@
+# 三和 3And — 天书·观澜·执戈 多智能体协作框架
+# Python 3.8+  |  pip install -r requirements.txt
+
+# === LLM 客户端 (DeepSeek / OpenAI 兼容 API) ===
+langchain-openai>=0.1.0
+
+# === 配置解析 ===
+pyyaml>=5.1
+
+# === 消息总线 ===
+redis>=5.0.0
+
+# === Web UI (可选) ===
+gradio>=4.0.0
+
+# === 测试 ===
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+fakeredis>=2.20.0
