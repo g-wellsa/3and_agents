@@ -1,3 +1,4 @@
+```markdown
 # 三和 3And — 天书·观澜·执戈
 
 <p align="center">
@@ -27,7 +28,7 @@ graph LR
     C -->|代码/网页/游戏| E[执戈 IronClad]
     C -->|简单问答| B
     D -->|分解→Worker→汇总| F[情报报告]
-    E -->|分解→Worker→生成| G[代码/网页/游戏]
+    E -->|分解→Worker→生成| G["代码/网页/游戏"]
     F --> H[天书验收]
     G --> H
     H -->|置信度+质量评分| I[👤 交付用户]
@@ -62,12 +63,12 @@ python3 web_ui.py
 ```mermaid
 sequenceDiagram
     actor User
-    participant 天书 as 天书 (Origin-X)
-    participant TaskPool as SQLite TaskPool
-    participant Redis as Redis Streams
-    participant Guardian as 观澜/执戈
-    participant Worker as Worker池
-    participant LLM as DeepSeek
+    participant 天书 as "天书 (Origin-X)"
+    participant TaskPool as "SQLite TaskPool"
+    participant Redis as "Redis Streams"
+    participant Guardian as "观澜/执戈"
+    participant Worker as "Worker池"
+    participant LLM as "DeepSeek"
 
     User->>天书: 提交任务
     天书->>天书: TaskRouter 三级匹配 (短语>正则>关键词)
@@ -94,26 +95,26 @@ sequenceDiagram
 ```mermaid
 graph TB
     subgraph 生产者
-        T[天书 Origin-X]
-        G[Guardian 观澜/执戈]
-        W[Worker]
-        U[用户/系统]
+        T["天书 Origin-X"]
+        G["Guardian 观澜/执戈"]
+        W["Worker"]
+        U["用户/系统"]
     end
     subgraph Redis Streams
-        S1[tasks.dispatch]
-        S2[tasks.ack]
-        S3[tasks.progress]
-        S4[tasks.complete]
-        S5[tasks.failed]
-        S6[tasks.subtask]
-        S7[tasks.interrupt]
-        S8[agents.heartbeat]
+        S1["tasks.dispatch"]
+        S2["tasks.ack"]
+        S3["tasks.progress"]
+        S4["tasks.complete"]
+        S5["tasks.failed"]
+        S6["tasks.subtask"]
+        S7["tasks.interrupt"]
+        S8["agents.heartbeat"]
     end
     subgraph 消费者
-        C1[Guardian]
-        C2[天书]
-        C3[Worker]
-        C4[Monitor]
+        C1["Guardian"]
+        C2["天书"]
+        C3["Worker"]
+        C4["Monitor"]
     end
     T -->|派发任务| S1 --> C1
     C1 -->|确认接收| S2 --> T
@@ -171,7 +172,7 @@ graph TB
     end
     subgraph 外部
         DS[DeepSeek API]
-        FB[FileBrowser :7861]
+        FB["FileBrowser :7861"]
     end
     UI --> OX
     CLI --> OX
@@ -275,5 +276,4 @@ python3 -m pytest tests/ --cov=swarm   # 含覆盖率
 ## License
 
 MIT — 详见 [LICENSE](LICENSE)
-#   3 a n d _ a g e n t s  
- 
+```
